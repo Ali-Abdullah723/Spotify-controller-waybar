@@ -1,0 +1,32 @@
+  "custom/spotify-prev": {
+    "exec": "exec setpriv --pdeathsig TERM playerctl --player=spotify --follow status --format '{\"text\":\"on\",\"alt\":\"{{status}}\",\"class\":\"{{lc(status)}}\"}'",
+    "return-type": "json",
+    "restart-interval": 5,
+    "format": "\uf048",
+    "on-click": "playerctl --player=spotify previous",
+    "tooltip-format": "Previous song"
+  },
+  "custom/spotify-play": {
+    "exec": "exec setpriv --pdeathsig TERM playerctl --player=spotify --follow status --format '{\"text\":\"on\",\"alt\":\"{{status}}\",\"class\":\"{{lc(status)}}\"}'",
+    "return-type": "json",
+    "restart-interval": 5,
+    "format": "{icon}",
+    "format-icons": {
+      "Playing": "\uf04c",
+      "default": "\uf04b"
+    },
+    "on-click": "playerctl --player=spotify play-pause",
+    "tooltip-format": "Play / Pause"
+  },
+  "custom/spotify-next": {
+    "exec": "exec setpriv --pdeathsig TERM playerctl --player=spotify --follow status --format '{\"text\":\"on\",\"alt\":\"{{status}}\",\"class\":\"{{lc(status)}}\"}'",
+    "return-type": "json",
+    "restart-interval": 5,
+    "format": "\uf051",
+    "on-click": "playerctl --player=spotify next",
+    "tooltip-format": "Next song"
+  },
+  "group/spotify": {
+    "orientation": "inherit",
+    "modules": ["custom/spotify-prev", "custom/spotify-play", "custom/spotify-next"]
+  },
